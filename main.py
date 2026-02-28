@@ -5,6 +5,8 @@ from scrapers.api_scaper import scrape_api
 from scrapers.dom_scraper import scrape_dom
 from scrapers.html_scraper import scrape_html
 
+import subprocess
+
 from saver import save_news
 
 
@@ -45,3 +47,9 @@ for site in sites:
 save_news(all_news)
 
 print("Done")
+
+print("Scarping Done, Launching UI...")
+subprocess.run(
+    ["python", "-m", "streamlit", "run", "ui.py"],
+    shell=True
+)
