@@ -1,0 +1,25 @@
+[
+  {
+    "name": "BBC",
+    "type": "rss",
+    "url": "http://feeds.bbci.co.uk/news/rss.xml"
+  },
+
+  {
+    "name": "Spaceflight",
+    "type": "api",
+    "url": "https://api.spaceflightnewsapi.net/v4/articles/"
+  },
+
+  {
+    "name": "IndiaToday",
+    "type": "dom",
+    "url": "https://www.indiatoday.in/india"
+  },
+
+  {
+    "name": "PythonBlog",
+    "type": "html",
+    "url": "https://blog.python.org/"
+  }
+]

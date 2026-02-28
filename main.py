@@ -1,0 +1,42 @@
+import json
+
+from scrapers.rss_scraper import scrape_rss
+from scrapers.api_scaper import scrape_api
+from scrapers.dom_scraper import scrape_dom
+from scrapers.html_scraper import scrape_html
+
+from saver import save_news
+
+
+with open("sites.json") as f:
+    sites = json.load(f)
+
+
+all_news = []
+
+
+for site in sites:
+
+    print("Scraping", site["name"])
+
+    if site["type"] == "rss":
+        data = scrape_rss(site["url"])
+
+    elif site["type"] == "api":
+        data = scrape_api(site["url"])
+
+    elif site["type"] == "dom":
+        data = scrape_dom(site["url"])
+
+    elif site["type"] == "html":
+        data = scrape_html(site["url"])
+
+    else:
+        data = []
+
+    all_news.extend(data)
+
+
+save_news(all_news)
+
+print("Done")
