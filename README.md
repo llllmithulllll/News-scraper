@@ -22,7 +22,6 @@ This project demonstrates how to design a configurable scraper architecture that
 * requests
 * BeautifulSoup4
 * Selenium
-* undetected-chromedriver
 * JSON
 
 ## Project Structure
