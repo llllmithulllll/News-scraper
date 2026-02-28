@@ -17,9 +17,9 @@
     "url": "https://www.indiatoday.in/india"
   },
 
-  {
-    "name": "PythonBlog",
-    "type": "html",
-    "url": "https://blog.python.org/"
-  }
+ {
+  "name": "HT",
+  "type": "html",
+  "url": "https://www.hindustantimes.com/india-news"
+}
 ]

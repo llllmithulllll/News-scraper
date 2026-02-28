@@ -19,22 +19,27 @@ for site in sites:
 
     print("Scraping", site["name"])
 
-    if site["type"] == "rss":
-        data = scrape_rss(site["url"])
+    try:
+        
 
-    elif site["type"] == "api":
-        data = scrape_api(site["url"])
+        if site["type"] == "rss":
+            data = scrape_rss(site["url"])
 
-    elif site["type"] == "dom":
-        data = scrape_dom(site["url"])
+        elif site["type"] == "api":
+            data = scrape_api(site["url"])
 
-    elif site["type"] == "html":
-        data = scrape_html(site["url"])
+        elif site["type"] == "dom":
+            data = scrape_dom(site["url"])
 
-    else:
-        data = []
+        elif site["type"] == "html":
+            data = scrape_html(site["url"])
 
-    all_news.extend(data)
+        else:
+            data = []
+
+        all_news.extend(data)
+    except Exception as e:
+        print("Error scraping",e)
 
 
 save_news(all_news)
